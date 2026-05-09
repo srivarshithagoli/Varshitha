@@ -5,40 +5,58 @@ import { Github, Twitter, Linkedin, ArrowUpRight, Mail, ExternalLink, Award, Cod
 import { motion, AnimatePresence } from 'motion/react';
 import SmoothScroll, { ScrollVideo } from './components/SmoothScroll';
 
+// Assets
+import medCoreImg from './assets/MedCore.png';
+import pingUpImg from './assets/PingUp.png';
+import resumeImg from './assets/Resu-me.png';
+import voidImg from './assets/Void.png';
+import codechefImg from './assets/Codechef.png';
+
 gsap.registerPlugin(ScrollTrigger);
 
 const PROJECTS = [
   {
     id: '01',
-    title: 'Aether OS',
-    category: 'System Design',
-    description: 'A minimalist operating system interface built for focus.',
-    image: 'https://images.unsplash.com/photo-1614332287897-cdc485fa562d?auto=format&fit=crop&q=80&w=1200',
+    title: 'MedCore',
+    category: 'Healthcare Tech',
+    description: 'Comprehensive medical management system focused on efficiency and patient care.',
+    image: medCoreImg,
   },
   {
     id: '02',
-    title: 'Lumina API',
-    category: 'Backend Architecture',
-    description: 'High-performance GraphQL engine for distributed data.',
-    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc51?auto=format&fit=crop&q=80&w=1200',
+    title: 'PingUp',
+    category: 'Real-time Communication',
+    description: 'A high-performance chat application featuring real-time messaging and social connectivity.',
+    image: pingUpImg,
   },
   {
     id: '03',
-    title: 'Nova UI',
-    category: 'Component Library',
-    description: 'Design system for the next generation of web apps.',
-    image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=1200',
+    title: 'Resu-me',
+    category: 'Web Application',
+    description: 'Professional resume builder with dynamic templates and real-time previewing.',
+    image: resumeImg,
+  },
+  {
+    id: '04',
+    title: 'Void',
+    category: 'Experimental Design',
+    description: 'A minimalist exploration of dark UI patterns and creative development.',
+    image: voidImg,
   },
 ];
 
 const SKILLS = [
-  'React', 'TypeScript', 'Node.js', 'GSAP', 'WebGL', 'Tailwind', 'PostgreSQL', 'Docker', 'AWS'
+  { category: "Programming Languages", items: ['C++', 'Java', 'Python', 'C', 'JavaScript', 'TypeScript'] },
+  { category: "Frameworks & Libraries", items: ['React', 'Next.js', 'TailwindCSS', 'GSAP'] },
+  { category: "Databases", items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Firebase', 'Pinecone'] },
+  { category: "Tools & Platforms", items: ['Docker', 'Git', 'GitHub', 'VS Code', 'Linux'] },
+  { category: "Soft Skills", items: ['Problem Solving', 'Creativity', 'Time Management', 'Teamwork'] }
 ];
 
 const ACHIEVEMENTS = [
-  { year: '2025', title: 'Awwwards Site of the Day', detail: 'Portfolio Excellence' },
-  { year: '2024', title: 'Open Source Contributor', detail: 'React Ecosystem' },
-  { year: '2023', title: 'Senior Developer @ TechCorp', detail: 'Lead Architect' },
+  { year: '2024', title: 'CodeChef Competitor', detail: '3★ Rating & Active Problem Solver', image: codechefImg },
+  { year: '2024', title: 'Full-Stack Developer', detail: 'Building scalable applications' },
+  { year: '2023', title: 'UI/UX Enthusiast', detail: 'Focusing on micro-interactions' },
 ];
 
 export default function App() {
@@ -121,18 +139,6 @@ export default function App() {
         });
       });
 
-      // Skills staggers
-      gsap.from('.skill-chip', {
-        scrollTrigger: {
-          trigger: '.skills-container',
-          start: 'top 80%',
-        },
-        y: 20,
-        opacity: 0,
-        stagger: 0.1,
-        duration: 0.8,
-        ease: 'back.out(2)',
-      });
     }, containerRef);
 
     return () => {
@@ -155,8 +161,8 @@ export default function App() {
               className="fixed top-0 left-0 w-full z-40 flex justify-between items-center px-8 py-10"
             >
               <div className="flex flex-col">
-                <div className="text-2xl font-bold tracking-tighter cursor-pointer">VARSHITHA</div>
-                <div className="text-[10px] uppercase tracking-[0.3em] font-bold opacity-40 mt-1">DESIGNER & DEV</div>
+                <div className="text-2xl font-bold tracking-tighter cursor-pointer"></div>
+                <div className="text-[10px] uppercase tracking-[0.3em] font-bold opacity-40 mt-1">Software Developer</div>
               </div>
               <div className="flex gap-10 items-center">
                 {navItems.map((item) => (
@@ -215,10 +221,16 @@ export default function App() {
               </div>
               
               <div className="absolute bottom-12 flex gap-8">
-                {[Github, Twitter, Linkedin].map((Icon, i) => (
+                {[
+                  { Icon: Github, href: "https://github.com/Srivarshithagoli" },
+                  { Icon: Twitter, href: "#" },
+                  { Icon: Linkedin, href: "https://www.linkedin.com/in/sri-varshitha-goli-570a3b33b" }
+                ].map(({ Icon, href }, i) => (
                   <motion.a 
                     key={i}
-                    href="#" 
+                    href={href} 
+                    target="_blank"
+                    rel="noopener noreferrer"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 0.6 }}
                     transition={{ delay: 0.5 }}
@@ -244,7 +256,7 @@ export default function App() {
           </h1>
 
           <div className="hero-tagline mb-20 flex gap-4 overflow-hidden">
-            {"BASED IN INDIA".split(" ").map((word, i) => (
+            {"".split(" ").map((word, i) => (
               <span key={i} className="inline-block text-sm uppercase tracking-[0.3em] font-bold opacity-60">
                 {word}
               </span>
@@ -257,20 +269,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* Home Intro */}
-        <section className="py-32 px-6 max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-end">
-            <h2 className="section-header text-5xl md:text-7xl">
-              CRAFTING DIGITAL <br />
-              EPICS WITH <br />
-              <span className="text-accent underline underline-offset-8">CODE</span>
-            </h2>
-            <p className="text-lg md:text-xl text-gray-600 max-w-md pb-2">
-              Based in the intersection of aesthetics and logic. Specialized in building high-performance 
-              web experiences that bridge the gap between imagination and execution.
-            </p>
-          </div>
-        </section>
 
         {/* Projects Section */}
         <section id="projects" className="py-32 bg-transparent text-ink overflow-hidden z-10 relative">
@@ -317,12 +315,19 @@ export default function App() {
             
             <div className="border-t border-ink">
               {ACHIEVEMENTS.map((item, idx) => (
-                <div key={idx} className="group py-12 border-b border-ink/10 flex justify-between items-center hover:px-8 transition-all duration-500">
+                <div key={idx} className="group py-12 border-b border-ink/10 flex flex-col md:flex-row justify-between items-center hover:px-8 transition-all duration-500 relative">
                   <div className="flex gap-12 items-center">
                     <span className="text-gray-400 font-mono">{item.year}</span>
                     <h3 className="text-3xl md:text-4xl group-hover:text-accent transition-colors">{item.title}</h3>
                   </div>
                   <span className="text-sm uppercase tracking-widest hidden md:block">{item.detail}</span>
+                  
+                  {item.image && (
+                    <div className="absolute right-0 top-1/2 -translate-y-1/2 w-48 h-32 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-x-10 group-hover:translate-x-0 pointer-events-none z-20 hidden lg:block">
+                      <img src={item.image} alt={item.title} className="w-full h-full object-cover rounded-lg shadow-2xl border border-white/20" />
+                    </div>
+                  )}
+                  
                   <ArrowUpRight className="w-6 h-6 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </div>
               ))}
@@ -338,14 +343,21 @@ export default function App() {
               <h2 className="text-7xl">TOOLKIT</h2>
             </div>
             
-            <div className="skills-container flex flex-wrap gap-4">
-              {SKILLS.map((skill) => (
-                <span 
-                  key={skill}
-                  className="skill-chip px-10 py-6 border-2 border-ink text-2xl font-bold uppercase transition-all hover:bg-accent hover:border-accent hover:text-white cursor-crosshair transform hover:-rotate-3"
-                >
-                  {skill}
-                </span>
+            <div className="skills-container flex flex-col gap-16">
+              {SKILLS.map((group) => (
+                <div key={group.category} className="space-y-6">
+                  <h3 className="text-sm uppercase tracking-[0.3em] font-bold opacity-40">{group.category}</h3>
+                  <div className="flex flex-wrap gap-4">
+                    {group.items.map((skill) => (
+                      <span 
+                        key={skill}
+                        className="px-6 py-3 border-2 border-[#0a0a0a] text-[#0a0a0a] text-lg font-bold uppercase inline-block"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
           </div>
@@ -359,11 +371,11 @@ export default function App() {
               <div className="space-y-6">
                 <div className="flex gap-4 items-center">
                   <Mail className="w-6 h-6" />
-                  <span className="text-xl font-medium">hello@varshitha.dev</span>
+                  <a href="mailto:srivarshithagoli@gmail.com" className="text-xl font-medium hover:text-accent transition-colors">srivarshithagoli@gmail.com</a>
                 </div>
                 <div className="flex gap-4 items-center">
                   <Linkedin className="w-6 h-6" />
-                  <span className="text-xl font-medium">/in/varshitha-dev</span>
+                  <a href="https://www.linkedin.com/in/sri-varshitha-goli-570a3b33b" target="_blank" rel="noopener noreferrer" className="text-xl font-medium hover:text-accent transition-colors">in/sri-varshitha-goli</a>
                 </div>
               </div>
             </div>
@@ -388,8 +400,12 @@ export default function App() {
         <footer className="py-12 px-6 border-t border-ink/10 flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="text-sm font-bold opacity-60">© 2026 VARSHITHA GOLI. ALL RIGHTS RESERVED.</div>
           <div className="flex gap-12">
-            {[Github, Twitter, Linkedin].map((Icon, i) => (
-              <a key={i} href="#" className="hover:text-accent transition-colors">
+            {[
+              { Icon: Github, href: "https://github.com/Srivarshithagoli" },
+              { Icon: Twitter, href: "#" },
+              { Icon: Linkedin, href: "https://www.linkedin.com/in/sri-varshitha-goli-570a3b33b" }
+            ].map(({ Icon, href }, i) => (
+              <a key={i} href={href} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
                 <Icon className="w-6 h-6" />
               </a>
             ))}
